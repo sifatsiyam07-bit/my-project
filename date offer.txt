@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Date Invite 💖</title>
+
+<style>
+  body{
+    font-family: Arial, sans-serif;
+    text-align:center;
+    background: linear-gradient(to right, #ffe6f0, #fff0f5);
+    padding:30px;
+  }
+
+  .page{
+    display:none;
+    max-width:520px;
+    margin:auto;
+    background:white;
+    padding:25px;
+    border-radius:15px;
+    box-shadow:0 0 15px rgba(0,0,0,0.1);
+  }
+
+  .active{ display:block; }
+
+  button, select{
+    padding:10px 15px;
+    margin:10px;
+    border-radius:10px;
+    border:none;
+    cursor:pointer;
+    font-size:14px;
+  }
+
+  button{
+    background:#ff4d88;
+    color:white;
+    font-weight:bold;
+  }
+
+  button:hover{
+    background:#e6005c;
+  }
+
+  select{
+    width:85%;
+  }
+
+  h1,h2{
+    color:#ff2f75;
+  }
+</style>
+</head>
+
+<body>
+
+<!-- PAGE 1 -->
+<div class="page active" id="p1">
+  <h1>Hello Israat ❤️</h1>
+  <p>Sifaat has a tiny question for you…</p>
+  <button onclick="next(1)">✨ Continue</button>
+</div>
+
+<!-- PAGE 2 -->
+<div class="page" id="p2">
+  <h2>Would you like to go on another date with me? 💕</h2>
+  <button onclick="next(2)">Yes, absolutely ❤️</button>
+  <button onclick="next(2)">Of course, silly 😘</button>
+  <button onclick="next(2)">Definitely 💖</button>
+</div>
+
+<!-- PAGE 3 -->
+<div class="page" id="p3">
+  <h2>Which month can you meet me? 📅</h2>
+  <select id="month">
+    <option>January</option><option>February</option><option>March</option>
+    <option>April</option><option>May</option><option>June</option>
+    <option>July</option><option>August</option><option>September</option>
+    <option>October</option><option>November</option><option>December</option>
+  </select>
+  <br>
+  <button onclick="next(3)">Next ➡️</button>
+</div>
+
+<!-- PAGE 4 -->
+<div class="page" id="p4">
+  <h2>What time of the day? ⏰</h2>
+  <select id="time">
+    <option>Morning ☀️</option>
+    <option>Afternoon 🌸</option>
+    <option>Evening 🌆</option>
+    <option>Night ✨</option>
+  </select>
+  <br>
+  <button onclick="next(4)">Next ➡️</button>
+</div>
+
+<!-- PAGE 5 -->
+<div class="page" id="p5">
+  <h2>What sounds best for our date? 🍽️</h2>
+  <select id="food">
+    <option>Italian Pasta 🍝</option>
+    <option>Pizza 🍕</option>
+    <option>Burger 🍔</option>
+    <option>Sushi 🍣</option>
+    <option>Steak 🥩</option>
+    <option>Coffee & Dessert ☕🍰</option>
+    <option>Movie date with popcorn 🍿🎬</option>
+  </select>
+  <br>
+  <button onclick="next(5)">Next ➡️</button>
+</div>
+
+<!-- PAGE 6 -->
+<div class="page" id="p6">
+  <h2>What kind of mischief will Sifaat do with me? 😏</h2>
+
+  <select id="dare">
+    <option>Make me do your little annoying tasks 😌</option>
+    <option>Feed me extra food like I deserve 🍽️💕</option>
+    <option>Pull a cute playful prank on me 😏✨</option>
+  </select>
+
+  <br><br>
+  <button onclick="finish()">Confirm 💖</button>
+</div>
+
+<!-- FINAL PAGE -->
+<div class="page" id="p7">
+  <h2>It’s officially a date 💖</h2>
+
+  <p id="summary"></p>
+
+  <p style="margin-top:20px;">
+    Thank you for saying yes, Israat ❤️
+  </p>
+
+  <p>
+    Now all that’s left is for us to meet and make another beautiful memory together. ✨
+  </p>
+
+  <h3>— Sifaat 💖</h3>
+</div>
+
+<script>
+function show(id){
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+}
+
+function next(n){
+  show('p' + (n+1));
+}
+
+function finish(){
+  let month = document.getElementById('month').value;
+  let time = document.getElementById('time').value;
+  let food = document.getElementById('food').value;
+  let dare = document.getElementById('dare').value;
+
+  document.getElementById('summary').innerHTML =
+    "📅 Month: " + month + "<br>" +
+    "⏰ Time: " + time + "<br>" +
+    "🍽️ Food: " + food + "<br>" +
+    "😏 Mischief: " + dare;
+
+  show('p7');
+}
+</script>
+
+</body>
+</html>
